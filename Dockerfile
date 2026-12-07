@@ -24,9 +24,9 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 # Taking the binary from the official image, pinned by digest, avoids a
 # build-time download that nothing would verify.
-FROM litestream/litestream:0.5.18@sha256:513bff62a88fc0c86c73d27333c41c54c89fe890a7c32a551600adff9309b11b AS litestream
+FROM litestream/litestream:0.5.19@sha256:d079dc4d93507f3ac8c7b6a34ede85433056002eacc463f401dc5624e7fff25c AS litestream
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata \
  && adduser -D -H -u 10001 feedrepeater \
  && mkdir -p /data && chown feedrepeater:feedrepeater /data
